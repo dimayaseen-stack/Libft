@@ -1,2 +1,2 @@
 # libft-libraray-
-whatever , who reads this
+// whatever , who reads this
