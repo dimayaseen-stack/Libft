@@ -5,18 +5,11 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: dlababne <dlababne@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/09/17 10:32:26 by dlababne          #+#    #+#             */
-/*   Updated: 2026/09/17 11:04:27 by dlababne         ###   ########.fr       */
+/*   Created: 2026/09/27 14:42:27 by dlababne          #+#    #+#             */
+/*   Updated: 2026/09/27 14:43:34 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
-#include <unistd.h>
-
-void	ft_putchar_fd(char c, int fd)
-{
-	write(fd, &c, 1);
-}
 
 void	ft_putnbr_fd(int n, int fd)
 {

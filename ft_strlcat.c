@@ -6,7 +6,7 @@
 /*   By: dlababne <dlababne@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 10:39:44 by dlababne          #+#    #+#             */
-/*   Updated: 2026/09/21 10:41:01 by dlababne         ###   ########.fr       */
+/*   Updated: 2026/09/24 11:31:03 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,6 @@ size_t	ft_strlcat(char *dst, const char *src, size_t dstsize)
 	size_t	dlength;
 	size_t	slength;
 	size_t	ava;
-
 
 	i = 0;
 	slength = ft_strlen(src);

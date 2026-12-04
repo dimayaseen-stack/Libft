@@ -6,48 +6,45 @@
 /*   By: dlababne <dlababne@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 11:55:12 by dlababne          #+#    #+#             */
-/*   Updated: 2026/09/21 14:11:47 by dlababne         ###   ########.fr       */
+/*   Updated: 2026/09/24 11:41:59 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
+
+static size_t	nbr_len(long int n)
+{
+	size_t	len;
+
+	len = 1;
+	if (n < 0)
+	{
+		len++;
+		n = -n;
+	}
+	while (n > 9)
+	{
+		n = n / 10;
+		len++;
+	}
+	return (len);
+}
 
 char	*ft_itoa(int n)
 {
 	size_t		i;
 	long int	temp;
 	char		*res;
-	int			sign;
 
-	sign = 1;
-	i = 0;
-	temp = n;
-	if (n < 0)
-	{
-		sign = -1;
-		temp = temp * -1;
-		i++;
-	}
-	while (temp > 9)
-	{
-		temp = temp / 10;
-		i++;
-	}
-	i++;
-	i++;
-	res = malloc(i);
+	i = nbr_len(n);
+	res = malloc(i + 1);
 	if (!res)
 		return (NULL);
-	res[i - 1] = '\0';
+	res[i] = '\0';
 	i--;
-	i--;
-	if (sign == -1)
-	{
-		temp = n;
-		temp = temp * -1;
-	}
-	else
-		temp = n;
+	temp = n;
+	if (temp < 0)
+		temp = -temp;
 	while (temp > 9)
 	{
 		res[i] = (temp % 10) + '0';
@@ -55,10 +52,7 @@ char	*ft_itoa(int n)
 		i--;
 	}
 	res[i] = (temp % 10) + '0';
-	if (sign == -1)
-	{
-		i--;
-		res[i] = '-';
-	}
+	if (n < 0)
+		res[0] = '-';
 	return (res);
 }

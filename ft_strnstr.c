@@ -6,16 +6,29 @@
 /*   By: dlababne <dlababne@learner.42.tech>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/10 10:49:40 by dlababne          #+#    #+#             */
-/*   Updated: 2026/09/19 14:30:26 by dlababne         ###   ########.fr       */
+/*   Updated: 2026/09/24 11:34:02 by dlababne         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
+static int	match(const char *big, const char *little, size_t i, size_t llen)
+{
+	size_t	j;
+
+	j = 0;
+	while (j < llen)
+	{
+		if (big[i + j] != little[j])
+			return (0);
+		j++;
+	}
+	return (1);
+}
+
 char	*ft_strnstr(const char *big, const char *little, size_t len)
 {
 	size_t	i;
-	size_t	j;
 	size_t	blen;
 	size_t	llen;
 
@@ -26,21 +39,10 @@ char	*ft_strnstr(const char *big, const char *little, size_t len)
 		return ((char *)big);
 	while (i < len && i < blen)
 	{
-		j = 0;
-		if (big[i] == little[0])
+		if (big[i] == little[0] && llen <= len - i)
 		{
-			if (llen <= len - i)
-			{
-				while (j < llen && j + i < blen)
-				{
-					if (big[i + j] != little[j])
-						break ;
-					else
-						j++;
-				}
-				if (j == llen)
-					return ((char *)&big[i]);
-			}
+			if (match(big, little, i, llen))
+				return ((char *)&big[i]);
 		}
 		i++;
 	}
